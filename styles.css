@@ -89,23 +89,32 @@ figure {
   border-radius: 4px 999px 999px 999px;
   box-shadow: 0 9px 0 rgba(0, 0, 0, 0.25);
   background: var(--ochre);
+  color: #2a2018;
 }
 .wa svg {
   width: 1.25em;
   height: 1.25em;
   fill: currentColor;
 }
-.ghost::after {
-  content: "Ver Cabañas";
+.wa.ghost {
+  min-width: 10.5em;
+  justify-content: center;
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #fff;
 }
-
-.ghost:hover::after {
-  content: "¡Vamos!";
-  color: var(--on-terra);
+.ghost .t2 {
+  display: none;
 }
-
+.ghost:hover .t1 {
+  display: none;
+}
+.ghost:hover .t2 {
+  display: inline;
+}
 .wa.ghost:hover {
   background: var(--ochre);
+  color: #2a2018;
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
 }
 .tag {
@@ -392,7 +401,7 @@ h2 {
   text-align: center;
   border-radius: 0;
   background: var(--molle);
-  color: #fff;
+  color: var(--paper);
 }
 .end h2 {
   margin-inline: auto;
@@ -405,6 +414,9 @@ h2 {
   font-size: 1.2rem;
   background: #fff;
   color: #2a2018;
+}
+.end .wa:hover {
+  background: var(--ochre);
 }
 footer {
   padding: 20px var(--pad) 90px;
@@ -439,10 +451,14 @@ footer {
   transform: none;
 }
 
-.rv:hover {
+/* hover del botón final (el .rv.in anulaba el transform del .wa:hover) */
+.wa.rv.in:hover {
   transform: translateY(-3px);
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  background: var(--ochre);
+  transition:
+    transform 0.25s,
+    border-radius 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -458,4 +474,85 @@ footer {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* palabra clave en el h1 (SEO) */
+.hero h1 .kicker {
+  display: block;
+  font: 600 0.9rem var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f0c070;
+  margin-bottom: 1.4em;
+  max-width: 40ch;
+}
+
+/* mini galería por cabaña (carrusel nativo con scroll-snap) */
+.gal-c {
+  position: relative;
+}
+.gal-c .track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.gal-c .track::-webkit-scrollbar {
+  display: none;
+}
+.gal-c .track:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: -3px;
+}
+.gal-c .track img {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+.cab:hover .gal-c img {
+  transform: none;
+}
+.gal-c .nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(35, 22, 12, 0.65);
+  color: #fff;
+  font: 600 1.6rem/1 var(--sans);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+.gal-c .prev {
+  left: 10px;
+}
+.gal-c .next {
+  right: 10px;
+}
+.gal-c .nav:hover {
+  background: var(--terra);
+}
+.gal-c .nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: rgba(35, 22, 12, 0.65);
+}
+.gal-c .count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 0.15em 0.75em;
+  border-radius: 99px;
+  background: rgba(35, 22, 12, 0.65);
+  color: #fff;
+  font-size: 0.8rem;
 }

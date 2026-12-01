@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://complejolalomita.com.ar/sitemap.xml
